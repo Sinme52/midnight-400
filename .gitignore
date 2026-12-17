@@ -1,0 +1,8 @@
+.DS_Store
+*.blend[0-9]*
+*.build.glb
+.env
+.env.*
+__pycache__/
+node_modules/
+dist/
