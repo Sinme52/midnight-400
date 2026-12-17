@@ -20,6 +20,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 車両の4バージョン
 
+**[車種別にGLB・Blenderファイル・参考画像を開く](docs/models.md)**
+
 各フォルダに同じファイル名で12車種を収録しています。右端のリンクは上記のローカルサーバー起動後に使えます。
 
 | 版 | 内容 | ゲームで確認 |
@@ -54,7 +56,12 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 - `python3 tools/pack.py` で最終調整版を `dist/MIDNIGHT-400.html` にまとめます。生成後はこの1ファイルを直接開いて遊べます。ルートの `index.html` をサーバーなしで直接開く場合は初期3Dになります。
 - `python3 tools/verify.py` で車種の対応、GLBの構造と重複、編集ファイルの有無を検査できます。
-- Blender 4.3.2で編集した車両は、該当の `.blend` を開いて [tools/rebuild.py](tools/rebuild.py) を実行すると同じ場所のGLBを上書きします。事前に変更を保存してください。02のKAGURA GT-Rは撮影用の階層が異なるため対象外です。単体HTMLは編集後に再生成してください。
+- Blender 4.3.2で編集した車両は、該当の `.blend` を開いて [tools/rebuild.py](tools/rebuild.py) を実行すると同じ場所のGLBを上書きします。事前に変更を保存してください。単体HTMLは編集後に再生成してください。
+- 02のKAGURA GT-Rには撮影用シーンから車体を抽出する専用処理があります。リポジトリのルートで次のコマンドを実行すると、この車のGLBだけを再生成します。塗装やガラスの材質はゲーム向けに近似します。
+
+```sh
+blender -b models/02-blender/Kagura-Race.blend --python-exit-code 1 --python tools/export_phase1.py
+```
 
 走行計算は [motor.js](motor.js)、物語とメニューは [ui.js](ui.js)、レース進行と音声は [race.js](race.js)、車両読み込みは [fleet.js](fleet.js)、道路と街並みは [drive3d.js](drive3d.js) と [district.js](district.js) にあります。ルートの [models.js](models.js) は描画の共通処理とGLB読み込み失敗時の代替モデルを提供します。
 
