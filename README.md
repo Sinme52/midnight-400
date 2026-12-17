@@ -31,6 +31,18 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | [03 Meshy AI](models/03-meshy) | Meshyの生成原本、参考画像、車輪・灯火類を分けたゲーム用GLBと編集データ | [Meshy AI](http://127.0.0.1:8000/?model=03-meshy) |
 | [04 最終調整](models/04-final) | 車種ごとにボディのうねりを抑えた最終版。編集データとゲーム用GLB | [最終調整](http://127.0.0.1:8000/?model=04-final) |
 
+### KAGURA GT-R の比較
+
+同じガレージ、同じカメラ位置で撮影したゲーム画面です。画像をクリックすると拡大できます。
+
+| 01 初期3D | 02 Blender調整 |
+| --- | --- |
+| ![初期3D](docs/01-original.jpg) | ![Blender調整](docs/02-blender.jpg) |
+| **03 Meshy AI** | **04 最終調整** |
+| ![Meshy AI](docs/03-meshy.jpg) | ![最終調整](docs/04-final.jpg) |
+
+### 各版のデータ
+
 - **初期3D** は [models.js](models/01-original/models.js) からリアルタイムに生成します。保存用GLBはホイールアーチを形状に変換し、独自の反射シェーダーを標準材質で近似しています。発光のにじみや路面の影などはゲーム側で描画します。[revised.js](models/01-original/revised.js) は後のデザイン改良版です。
 - **Blender調整** のKAGURA GT-Rは [Phase 1のスタジオシーン](models/02-blender/Kagura-Race.blend) から車体と可動部をまとめてゲーム用に書き出しました。初期のスタジオ試作も [studies](models/02-blender/studies) に保存しています。
 - **Meshy AI** の [source](models/03-meshy/source) に生成直後のGLB原本12台、[References](models/03-meshy/References) に各車の参考画像があります。ゲームではその一つ上の階層の走行対応版を使います。
